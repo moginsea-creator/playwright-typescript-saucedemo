@@ -1,0 +1,23 @@
+{
+  "name": "playwright-typescript-saucedemo",
+  "version": "1.0.0",
+  "description": "Sauce Demo automation using Playwright and TypeScript",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moginsea-creator/playwright-typescript-saucedemo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/moginsea-creator/playwright-typescript-saucedemo/issues"
+  },
+  "homepage": "https://github.com/moginsea-creator/playwright-typescript-saucedemo#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
