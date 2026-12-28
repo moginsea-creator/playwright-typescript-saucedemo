@@ -25,7 +25,7 @@ export class LoginPage {
             name: 'Login'
         });
 
-        this.errorMessage = page.getByTestId('error');
+        this.errorMessage = page.getByRole('alert');
 
     }
 
@@ -46,5 +46,11 @@ export class LoginPage {
         await this.loginButton.click();
 
     }
+
+    async getLoginErrorMessage() {
+
+    return this.errorMessage;
+
+}
 
 }
