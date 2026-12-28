@@ -2,50 +2,44 @@ import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
 
 export default defineConfig({
+    testDir: './tests',
 
-  testDir: './tests',
+    fullyParallel: true,
 
-  fullyParallel: true,
+    forbidOnly: !!process.env.CI,
 
-  forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 2 : 0,
 
-  retries: process.env.CI ? 2 : 0,
+    workers: process.env.CI ? 1 : undefined,
 
-  workers: process.env.CI ? 1 : undefined,
+    reporter: 'html',
 
-  reporter: 'html',
+    use: {
+        baseURL: process.env.BASE_URL,
 
-  use: {
+        // SauceDemo uses data-test instead of data-testid.
+        testIdAttribute: 'data-test',
 
-    baseURL: process.env.BASE_URL,
+        trace: 'on-first-retry',
 
-    trace: 'on-first-retry',
+        screenshot: 'only-on-failure',
 
-    screenshot: 'only-on-failure',
-
-    video: 'retain-on-failure',
-
-  },
-
-  projects: [
-
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+        video: 'retain-on-failure',
     },
 
-  ],
+    projects: [
+        {
+            name: 'chromium',
+            use: {
+                ...devices['Desktop Chrome'],
+            },
+        },
 
-  use: {
-    baseURL: process.env.BASE_URL,
-
-    testIdAttribute: 'data-test',
-
-    trace: 'on-first-retry',
-
-    screenshot: 'only-on-failure',
-
-    video: 'retain-on-failure',
-},
-
+        {
+            name: 'firefox',
+            use: {
+                ...devices['Desktop Firefox'],
+            },
+        },
+    ],
 });
